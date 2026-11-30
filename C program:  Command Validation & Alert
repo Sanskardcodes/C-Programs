@@ -1,0 +1,41 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char name[50];
+    char command[10];
+    int battery;
+
+    printf("Enter student name: ");
+    scanf(" %49[^\n]", name);
+
+    printf("Enter command (START or STOP): ");
+    scanf("%9s", command);
+
+    printf("Enter battery level (0-100): ");
+    scanf("%d", &battery);
+
+    printf("\nStudent Name: %s\n", name);
+    printf("Command: %s\n", command);
+    printf("Battery Level: %d%%\n", battery);
+
+    if (strcmp(command, "START") == 0) {
+
+        if (battery < 20) {
+            printf("Alert: Low Battery\n");
+        }
+        else {
+            printf("System Started Successfully\n");
+        }
+
+    }
+    else if (strcmp(command, "STOP") == 0) {
+        printf("System Stopped\n");
+    }
+    else {
+        printf("Invalid Command!\n");
+    }
+
+    return 0;
+}
