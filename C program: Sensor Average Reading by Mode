@@ -1,0 +1,51 @@
+
+#include <stdio.h>
+#include <string.h>
+
+// Function to calculate average
+float calculateAverage(int sensor[], int size) {
+    int sum = 0;
+
+    for (int i = 0; i < size; i++) {
+        sum += sensor[i];
+    }
+
+    return (float)sum / size;
+}
+
+int main() {
+    char command[10];
+    int sensor[4];
+    float average;
+
+    printf("Enter command (START or STOP): ");
+    scanf("%9s", command);
+
+    switch (strcmp(command, "START")) {
+
+        case 0:
+            printf("\nMode: ACTIVE\n");
+
+            // Read 4 sensor values
+            for (int i = 0; i < 4; i++) {
+                printf("Enter sensor value %d: ", i + 1);
+                scanf("%d", &sensor[i]);
+            }
+
+            // Calculate average using function
+            average = calculateAverage(sensor, 4);
+
+            printf("\nAverage Sensor Reading: %.2f\n", average);
+            break;
+
+        default:
+            if (strcmp(command, "STOP") == 0) {
+                printf("\nMode: STOPPED\n");
+            } else {
+                printf("\nInvalid Command!\n");
+            }
+            break;
+    }
+
+    return 0;
+}
