@@ -1,0 +1,44 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int sensor1, sensor2, result;
+    char command[10];
+
+    printf("Enter first sensor value: ");
+    scanf("%d", &sensor1);
+
+    printf("Enter second sensor value: ");
+    scanf("%d", &sensor2);
+
+    printf("Enter command (START or STOP): ");
+    scanf("%9s", command);
+
+    switch (strcmp(command, "START")) {
+
+        case 0:
+            result = sensor1 + sensor2;
+            printf("\nMode: ACTIVE\n");
+            printf("Addition Result: %d\n", result);
+            break;
+
+        default:
+            if (strcmp(command, "STOP") == 0) {
+                sensor1 = 0;
+                sensor2 = 0;
+                result = 0;
+
+                printf("\nMode: STOPPED\n");
+                printf("Sensor 1: %d\n", sensor1);
+                printf("Sensor 2: %d\n", sensor2);
+                printf("Result: %d\n", result);
+            }
+            else {
+                printf("\nInvalid Command!\n");
+            }
+            break;
+    }
+
+    return 0;
+}
