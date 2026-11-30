@@ -1,0 +1,46 @@
+
+#include <stdio.h>
+
+// Define structure
+struct Sensor {
+    int readings[5];
+    float average;
+};
+
+// Function to calculate average
+float calculateAverage(int arr[], int size) {
+    int sum = 0;
+
+    for (int i = 0; i < size; i++) {
+        sum += arr[i];
+    }
+
+    return (float)sum / size;
+}
+
+int main() {
+    struct Sensor s;
+
+    // Input 5 sensor readings
+    printf("Enter 5 sensor readings:\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("Enter reading %d: ", i + 1);
+        scanf("%d", &s.readings[i]);
+    }
+
+    // Pass array to function and store average
+    s.average = calculateAverage(s.readings, 5);
+
+    // Display structure data
+    printf("\n--- Sensor Information ---\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("Sensor Reading %d: %d\n",
+               i + 1, s.readings[i]);
+    }
+
+    printf("Average Sensor Reading: %.2f\n", s.average);
+
+    return 0;
+}
