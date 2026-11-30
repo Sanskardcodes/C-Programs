@@ -1,0 +1,63 @@
+
+#include <stdio.h>
+
+// Function to calculate average
+float calculateAverage(int readings[], int size) {
+    int sum = 0;
+
+    for (int i = 0; i < size; i++) {
+        sum += readings[i];
+    }
+
+    return (float)sum / size;
+}
+
+int main() {
+    int sensor[5];
+    float average;
+    int mode;
+
+    // Input 5 sensor readings
+    printf("Enter 5 sensor readings:\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("Enter reading %d: ", i + 1);
+        scanf("%d", &sensor[i]);
+    }
+
+    // Calculate average using function
+    average = calculateAverage(sensor, 5);
+
+    printf("\nAverage Reading: %.2f\n", average);
+
+    // Select mode based on average
+    if (average < 20) {
+        mode = 1;
+    }
+    else if (average <= 70) {
+        mode = 2;
+    }
+    else {
+        mode = 3;
+    }
+
+    // Display mode using switch-case
+    switch (mode) {
+        case 1:
+            printf("Mode: IDLE\n");
+            break;
+
+        case 2:
+            printf("Mode: ACTIVE\n");
+            break;
+
+        case 3:
+            printf("Mode: ERROR\n");
+            break;
+
+        default:
+            printf("Invalid Mode\n");
+    }
+
+    return 0;
+}
