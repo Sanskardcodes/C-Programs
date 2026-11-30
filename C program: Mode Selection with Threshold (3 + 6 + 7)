@@ -1,0 +1,26 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char command[10];
+    int sensorValue;
+
+    printf("Enter command (START or STOP): ");
+    scanf("%9s", command);
+
+    printf("Enter sensor value: ");
+    scanf("%d", &sensorValue);
+
+    if (strcmp(command, "STOP") == 0 || sensorValue > 80) {
+        printf("Mode: ERROR\n");
+    }
+    else if (strcmp(command, "START") == 0) {
+        printf("Mode: NORMAL\n");
+    }
+    else {
+        printf("Mode: INVALID COMMAND\n");
+    }
+
+    return 0;
+}
