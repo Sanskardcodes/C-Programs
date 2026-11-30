@@ -1,0 +1,39 @@
+
+#include <stdio.h>
+
+// Define structure
+struct Sensor {
+    int reading1;
+    int reading2;
+    int sum;
+};
+
+int main() {
+    char name[50];
+
+    // Declare structure variable
+    struct Sensor s;
+
+    // Input student name
+    printf("Enter student name: ");
+    scanf(" %49[^\n]", name);
+
+    // Input sensor readings
+    printf("Enter first sensor reading: ");
+    scanf("%d", &s.reading1);
+
+    printf("Enter second sensor reading: ");
+    scanf("%d", &s.reading2);
+
+    // Calculate sum
+    s.sum = s.reading1 + s.reading2;
+
+    // Display structure data
+    printf("\n----- Student Sensor Information -----\n");
+    printf("Student Name: %s\n", name);
+    printf("First Sensor Reading: %d\n", s.reading1);
+    printf("Second Sensor Reading: %d\n", s.reading2);
+    printf("Sum of Readings: %d\n", s.sum);
+
+    return 0;
+}
