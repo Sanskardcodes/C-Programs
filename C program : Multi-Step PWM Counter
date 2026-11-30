@@ -1,0 +1,47 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char command[10];
+    int pulseCount, totalPulses, i;
+
+    printf("Enter command (START or STOP): ");
+    scanf("%9s", command);
+
+    if (strcmp(command, "START") == 0) {
+
+        printf("Enter input pulse count: ");
+        scanf("%d", &pulseCount);
+
+        if (pulseCount < 0) {
+            printf("Invalid pulse count!\n");
+            return 0;
+        }
+
+        // Double the input pulse count
+        totalPulses = pulseCount * 2;
+
+        printf("\nMode: ACTIVE\n");
+        printf("Input Pulse Count: %d\n", pulseCount);
+        printf("Doubled Pulse Count: %d\n", totalPulses);
+
+        // Simulate PWM pulses using for loop
+        printf("\nPWM Pulse Pattern:\n");
+
+        for (i = 1; i <= totalPulses; i++) {
+            printf("Pulse %d: ON\n", i);
+        }
+
+        printf("\nTotal PWM Pulses: %d\n", totalPulses);
+    }
+    else if (strcmp(command, "STOP") == 0) {
+        printf("\nMode: STOPPED\n");
+        printf("PWM Pulses: 0\n");
+    }
+    else {
+        printf("\nInvalid Command!\n");
+    }
+
+    return 0;
+}
