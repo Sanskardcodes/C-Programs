@@ -1,0 +1,53 @@
+
+#include <stdio.h>
+
+int main() {
+    char name[50];
+    int mode, dutyCycle, i;
+
+    printf("Enter student name: ");
+    scanf(" %49[^\n]", name);
+
+    printf("Enter mode number (1 = Idle, 2 = Active, 3 = Error): ");
+    scanf("%d", &mode);
+
+    switch (mode) {
+
+        case 1:
+            printf("\nMode: IDLE\n");
+            dutyCycle = 0;
+            break;
+
+        case 2:
+            printf("\nMode: ACTIVE\n");
+            dutyCycle = 75;
+            break;
+
+        case 3:
+            printf("\nMode: ERROR\n");
+            dutyCycle = 25;
+            break;
+
+        default:
+            printf("\nInvalid Mode!\n");
+            return 0;
+    }
+
+    printf("Student Name: %s\n", name);
+    printf("Duty Cycle: %d%%\n", dutyCycle);
+
+    printf("\nPWM Pattern:\n");
+
+    for (i = 1; i <= 10; i++) {
+        if (i <= dutyCycle / 10) {
+            printf("1 ");
+        }
+        else {
+            printf("0 ");
+        }
+    }
+
+    printf("\n");
+
+    return 0;
+}
